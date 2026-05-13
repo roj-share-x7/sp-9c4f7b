@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>シフト管理</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== ログイン画面 ===== -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-logo">🏥</div>
+        <h1>シフト管理</h1>
+      </div>
+      <p class="login-sub">病棟向けシフト管理システム</p>
+
+      <form id="login-form" class="login-form" autocomplete="off">
+        <label>
+          <span>ユーザー名</span>
+          <input type="text" id="login-username" autocomplete="username" required />
+        </label>
+        <label>
+          <span>パスワード</span>
+          <input type="password" id="login-password" autocomplete="current-password" required />
+        </label>
+        <div id="login-error" class="login-error hidden"></div>
+        <button type="submit" class="btn primary login-btn">ログイン</button>
+      </form>
+
+      <div class="login-hint">
+        <strong>テストアカウント</strong>
+        <ul>
+          <li>管理者: <code>admin</code> / <code>admin</code></li>
+          <li>一般: <code>user</code> / <code>user</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== メインアプリ ===== -->
+  <div id="app-shell" class="app-shell hidden">
+
+    <!-- 左サイドバー -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo small">🏥</div>
+        <div>
+          <div class="brand-title">シフト管理</div>
+          <div class="brand-sub" id="brand-sub-role">―</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <!-- 動的生成 -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="month-selector">
+          <button id="prev-month" class="icon-btn" type="button" title="前月">‹</button>
+          <span id="month-label">―</span>
+          <button id="next-month" class="icon-btn" type="button" title="次月">›</button>
+        </div>
+
+        <div class="user-card">
+          <div class="user-avatar" id="user-avatar">U</div>
+          <div class="user-info">
+            <div class="user-name" id="user-name">―</div>
+            <div class="user-role" id="user-role">―</div>
+          </div>
+          <button id="logout-btn" type="button" class="logout-btn" title="ログアウト">⏏</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- メインエリア -->
+    <main class="main-area">
+
+      <!-- ===== 管理者: シフト表 ===== -->
+      <section id="page-shift" class="page">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">📅 シフト表</h1>
+            <p class="page-sub" id="page-sub-shift">―</p>
+          </div>
+          <div class="page-actions">
+            <span id="request-count-pill" class="info-pill" title="提出された希望"></span>
+            <span id="shortage-summary" class="info-pill"></span>
+            <button id="generate-btn" class="btn primary" type="button">⚡ シフト作成</button>
+            <button id="reset-btn" class="btn ghost" type="button">🗑 全クリア</button>
+          </div>
+        </header>
+
+        <div class="grid-card">
+          <div class="grid-scroll">
+            <table id="shift-table" class="shift-table"></table>
+          </div>
+          <div class="grid-footer">
+            <span class="hint-text">💡 セルクリックで編集 / 🟡黄色枠は提出された希望</span>
+            <span class="legend-spacer"></span>
+            <div class="legend">
+              <span class="legend-chip"><span class="swatch" style="background:#dbeafe"></span>日勤</span>
+              <span class="legend-chip"><span class="swatch" style="background:#fed7aa"></span>早番</span>
+              <span class="legend-chip"><span class="swatch" style="background:#fbcfe8"></span>中勤</span>
+              <span class="legend-chip"><span class="swatch" style="background:#c7d2fe"></span>準夜</span>
+              <span class="legend-chip"><span class="swatch" style="background:#ddd6fe"></span>深夜</span>
+              <span class="legend-chip"><span class="swatch" style="background:#c4b5fd"></span>通し</span>
+              <span class="legend-chip"><span class="swatch" style="background:#e5e7eb"></span>明け</span>
+              <span class="legend-chip"><span class="swatch" style="background:#f3f4f6"></span>公休</span>
+              <span class="legend-chip"><span class="swatch" style="background:#bbf7d0"></span>有給</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 管理者: 全体ルール ===== -->
+      <section id="page-rules" class="page">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">⚙️ 全体ルール</h1>
+            <p class="page-sub">病棟全体に適用される基本ルール。シフト作成時に必ず参照されます。</p>
+          </div>
+        </header>
+        <div id="rules-list" class="rules-list"></div>
+      </section>
+
+      <!-- ===== 管理者: 個人条件（月ごと） ===== -->
+      <section id="page-personal" class="page">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">👤 個人条件（月ごと）</h1>
+            <p class="page-sub" id="personal-sub">―</p>
+          </div>
+          <div class="page-actions">
+            <button id="copy-prev-personal" class="btn ghost" type="button">📋 前月からコピー</button>
+          </div>
+        </header>
+        <div class="card-padded">
+          <p class="hint">各スタッフの個人条件を月ごとに編集できます。シフト作成時に参照されます。</p>
+          <div class="table-wrapper">
+            <table id="personal-table" class="data-table">
+              <thead><tr><th style="width:80px">記号</th><th style="width:160px">役職</th><th>個人条件</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 一般ユーザー: マイシフト ===== -->
+      <section id="page-myshift" class="page">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">📅 マイシフト</h1>
+            <p class="page-sub" id="myshift-sub">―</p>
+          </div>
+          <div class="page-actions">
+            <label class="staff-select-label">
+              <span>表示するスタッフ:</span>
+              <select id="myshift-staff-select"></select>
+            </label>
+          </div>
+        </header>
+
+        <div id="myshift-stats" class="myshift-stats"></div>
+
+        <div class="card-padded">
+          <h2 class="card-title" id="myshift-title">―</h2>
+          <div id="myshift-calendar" class="myshift-calendar"></div>
+        </div>
+      </section>
+
+      <!-- ===== 一般ユーザー: 希望提出 ===== -->
+      <section id="page-submit" class="page">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">📝 希望提出</h1>
+            <p class="page-sub" id="submit-sub">―</p>
+          </div>
+          <div class="page-actions">
+            <label class="staff-select-label">
+              <span>提出者:</span>
+              <select id="submit-staff-select"></select>
+            </label>
+          </div>
+        </header>
+
+        <div class="card-padded">
+          <p class="hint">📌 カレンダーの日付をクリックして希望勤務を選択 → ボタン1つで提出します。提出後はいつでも追加・取消できます。</p>
+          <div class="submit-controls">
+            <span class="submit-summary" id="submit-summary">0件 選択中</span>
+            <button id="submit-reset-btn" class="btn ghost" type="button">選択をリセット</button>
+            <button id="submit-confirm-btn" class="btn primary" type="button">📨 まとめて提出</button>
+          </div>
+          <div id="submit-calendar" class="submit-calendar"></div>
+          <div class="submitted-list-section" id="submitted-list-section">
+            <h3 class="card-title">提出済みの希望</h3>
+            <div id="submitted-list" class="submitted-list"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== シフト作成 確認モーダル ===== -->
+  <div id="generate-confirm-modal" class="modal hidden">
+    <div class="modal-card wide">
+      <h2>⚡ シフト作成 - 実行確認</h2>
+      <p class="hint">基本ルールと提出された希望を反映してシフトを作成します。</p>
+
+      <div class="confirm-section">
+        <h3>📅 対象月</h3>
+        <div class="confirm-month-display" id="confirm-month-display">―</div>
+      </div>
+
+      <div class="confirm-section">
+        <h3>📝 反映する希望</h3>
+        <div class="confirm-text" id="confirm-requests-summary">―</div>
+      </div>
+
+      <div class="confirm-section">
+        <h3>⚙️ 適用される基本ルール</h3>
+        <ul class="confirm-rules-list" id="confirm-rules-list"></ul>
+      </div>
+
+      <div class="modal-actions">
+        <button id="generate-cancel-btn" class="btn ghost" type="button">キャンセル</button>
+        <button id="generate-execute-btn" class="btn primary" type="button">⚡ 作成開始</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== シフト作成中 モーダル ===== -->
+  <div id="generating-modal" class="modal hidden">
+    <div class="modal-card narrow generating-modal-card">
+      <div class="generating-spinner"></div>
+      <h2>シフト作成中...</h2>
+      <p class="hint" id="generating-message">条件を読み込んでいます</p>
+      <div class="generating-progress">
+        <div class="generating-progress-bar" id="generating-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== シフト作成 結果モーダル ===== -->
+  <div id="result-modal" class="modal hidden">
+    <div class="modal-card wide">
+      <h2>✅ シフトを作成しました</h2>
+
+      <div class="result-section">
+        <h3>📝 希望の反映状況</h3>
+        <div class="result-summary" id="result-request-summary">―</div>
+      </div>
+
+      <div class="result-section">
+        <h3>✓ 適用した条件</h3>
+        <ul id="result-applied-list" class="result-list good"></ul>
+      </div>
+
+      <div class="result-section">
+        <h3>⚠ 確認が必要な箇所</h3>
+        <ul id="result-warnings-list" class="result-list warn"></ul>
+      </div>
+
+      <div class="modal-actions">
+        <button id="result-close-btn" class="btn primary" type="button">確認・微修正に進む</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== トースト ===== -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

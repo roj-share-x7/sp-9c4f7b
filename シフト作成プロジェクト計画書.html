@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>シフト作成プロジェクト計画書</title>
+<style>
+:root {
+  /* Brand */
+  --primary: #6366f1;
+  --primary-dark: #4338ca;
+  --primary-soft: #eef2ff;
+  --accent: #ec4899;
+  --accent-soft: #fdf2f8;
+
+  /* Status */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  /* Surface */
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --border-soft: #f1f5f9;
+
+  /* Text */
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --text-soft: #94a3b8;
+
+  /* Shadow tokens */
+  --shadow-xs: 0 1px 2px rgba(15,23,42,0.04);
+  --shadow-sm: 0 2px 4px rgba(15,23,42,0.04), 0 1px 2px rgba(15,23,42,0.06);
+  --shadow-md: 0 4px 12px -2px rgba(15,23,42,0.08), 0 2px 4px -1px rgba(15,23,42,0.04);
+  --shadow-lg: 0 12px 24px -6px rgba(15,23,42,0.10), 0 4px 8px -2px rgba(15,23,42,0.05);
+  --shadow-xl: 0 24px 48px -12px rgba(15,23,42,0.18), 0 8px 16px -4px rgba(15,23,42,0.06);
+  --shadow-glow-primary: 0 20px 50px -12px rgba(99,102,241,0.45);
+
+  /* Radius */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-2xl: 24px;
+  --r-full: 999px;
+
+  /* Phase gradients */
+  --grad-1: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+  --grad-2: linear-gradient(135deg, #c084fc 0%, #7e22ce 100%);
+  --grad-3: linear-gradient(135deg, #34d399 0%, #047857 100%);
+  --grad-4: linear-gradient(135deg, #2dd4bf 0%, #0e7490 100%);
+  --grad-5: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  --grad-6: linear-gradient(135deg, #fb7185 0%, #be123c 100%);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
+  background:
+    radial-gradient(1200px 600px at 0% -10%, rgba(99,102,241,0.10), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(236,72,153,0.08), transparent 60%),
+    radial-gradient(800px 400px at 50% 100%, rgba(45,212,191,0.06), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.005em;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 44px 24px 64px;
+}
+
+/* ===== HERO ===== */
+.hero {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(236,72,153,0.55) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(45,212,191,0.4) 0%, transparent 50%),
+    linear-gradient(135deg, #6366f1 0%, #4338ca 50%, #312e81 100%);
+  color: white;
+  padding: 72px 56px;
+  border-radius: var(--r-2xl);
+  margin-bottom: 32px;
+  box-shadow: var(--shadow-glow-primary), 0 0 0 1px rgba(255,255,255,0.06) inset;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(255,255,255,0.10) 0%, transparent 65%);
+  border-radius: 50%;
+  filter: blur(20px);
+}
+.hero h1 {
+  font-size: 2.6rem;
+  letter-spacing: -0.025em;
+  position: relative;
+  font-weight: 800;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.18);
+  background: linear-gradient(180deg, #ffffff 0%, #f0e7ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== SECTION ===== */
+section {
+  background: var(--card);
+  padding: 36px;
+  border-radius: var(--r-xl);
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-soft);
+  transition: box-shadow 0.3s ease;
+}
+section:hover { box-shadow: var(--shadow-md); }
+
+section h2 {
+  font-size: 1.45rem;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: -0.015em;
+  font-weight: 800;
+  color: var(--text);
+  position: relative;
+}
+section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 72px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: var(--r-full);
+}
+
+/* ===== SUMMARY (Bento) ===== */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.stat-card {
+  background:
+    linear-gradient(180deg, rgba(99,102,241,0.04) 0%, transparent 40%),
+    linear-gradient(135deg, #ffffff 0%, #fafbff 100%);
+  padding: 24px 22px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border-soft);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.4,0,0.2,1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(99,102,241,0.06) 0%, transparent 60%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(99,102,241,0.2);
+}
+.stat-card .label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  position: relative;
+}
+.stat-card .value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  position: relative;
+}
+
+/* ===== GANTT ===== */
+.gantt-wrapper {
+  overflow-x: auto;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border-soft);
+  background: white;
+  box-shadow: var(--shadow-xs);
+}
+.gantt {
+  min-width: 880px;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+}
+.gantt-row { display: contents; }
+.gantt-row > .gantt-label,
+.gantt-row > .gantt-timeline {
+  border-bottom: 1px solid var(--border-soft);
+}
+.gantt-row:last-child > .gantt-label,
+.gantt-row:last-child > .gantt-timeline { border-bottom: none; }
+
+.gantt-label {
+  padding: 16px 20px;
+  background: white;
+  font-size: 0.93rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--border-soft);
+  color: var(--text);
+  letter-spacing: -0.005em;
+}
+.gantt-row.header > .gantt-label {
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+  font-size: 0.74rem;
+  color: var(--primary-dark);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.gantt-row.header > .gantt-timeline > div {
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+  font-size: 0.78rem;
+  color: var(--primary-dark);
+  font-weight: 700;
+  text-align: center;
+  padding: 14px 4px;
+}
+.gantt-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+}
+.gantt-timeline > div {
+  border-right: 1px dashed #e2e8f0;
+}
+.gantt-timeline > div:last-child { border-right: none; }
+.gantt-row:not(.header) .gantt-timeline { min-height: 62px; }
+
+.gantt-bar {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: white;
+  box-shadow: 0 6px 16px -4px rgba(0,0,0,0.18), 0 0 0 1px rgba(255,255,255,0.1) inset;
+  z-index: 1;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s cubic-bezier(0.4,0,0.2,1), box-shadow 0.2s ease;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.gantt-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,0.15), transparent 50%);
+  pointer-events: none;
+}
+.gantt-bar:hover {
+  transform: translateY(-1px) scale(1.01);
+  box-shadow: 0 10px 24px -4px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.15) inset;
+}
+
+.bar-phase-1 { background: var(--grad-1); }
+.bar-phase-2 { background: var(--grad-2); }
+.bar-phase-3 { background: var(--grad-3); }
+.bar-phase-4 { background: var(--grad-4); }
+.bar-phase-5 { background: var(--grad-5); }
+.bar-phase-6 { background: var(--grad-6); }
+
+/* ===== PHASE CARDS ===== */
+.phase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.phase-card {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 28px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(99,102,241,0.015) 100%),
+    white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+.phase-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--primary), var(--accent));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.phase-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  border-color: rgba(99,102,241,0.18);
+}
+.phase-card:hover::before { opacity: 1; }
+
+.phase-num {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 800;
+  box-shadow: 0 10px 24px -6px rgba(0,0,0,0.22), 0 0 0 1px rgba(255,255,255,0.12) inset;
+  flex-shrink: 0;
+  letter-spacing: -0.04em;
+  position: relative;
+}
+.phase-num::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,0.2), transparent 50%);
+  pointer-events: none;
+}
+
+.phase-content h3 {
+  font-size: 1.22rem;
+  margin-bottom: 10px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+.phase-content .period {
+  font-size: 0.78rem;
+  color: var(--primary-dark);
+  margin-bottom: 18px;
+  display: inline-block;
+  padding: 6px 16px;
+  background: var(--primary-soft);
+  border-radius: var(--r-full);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid rgba(99,102,241,0.15);
+}
+.phase-content ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.phase-content li {
+  padding-left: 30px;
+  position: relative;
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: var(--text);
+}
+.phase-content li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  color: white;
+  background: linear-gradient(135deg, #34d399, #059669);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  box-shadow: 0 3px 6px -1px rgba(16,185,129,0.4);
+}
+.phase-content strong {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  padding: 32px 0 8px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .container { padding: 20px 14px 40px; }
+  .hero { padding: 44px 28px; border-radius: var(--r-xl); }
+  .hero h1 { font-size: 1.75rem; }
+  section { padding: 24px 22px; border-radius: var(--r-lg); }
+  .phase-card { grid-template-columns: 1fr; gap: 18px; padding: 22px; }
+  .phase-num { width: 56px; height: 56px; font-size: 1.4rem; border-radius: 14px; }
+  .stat-card { padding: 20px; }
+}
+
+@media print {
+  body { background: white; }
+  section { box-shadow: none; page-break-inside: avoid; }
+  .phase-card { page-break-inside: avoid; }
+  .hero { background: linear-gradient(135deg, #4338ca, #312e81); }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <h1>📅 シフト作成プロジェクト計画書</h1>
+</header>
+
+<!-- ===== プロジェクト概要 ===== -->
+<section>
+  <h2>📊 プロジェクト概要</h2>
+  <div class="summary-grid">
+    <div class="stat-card">
+      <div class="label">要件定義・実装フェーズ</div>
+      <div class="value">5〜7月（3ヶ月）</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">ユーザーテスト</div>
+      <div class="value">8〜9月（2ヶ月）</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">本番デプロイ</div>
+      <div class="value">11月</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">サポートフェーズ</div>
+      <div class="value">12月〜3月（4ヶ月）</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ガントチャート ===== -->
+<section>
+  <h2>📈 全体スケジュール（ガントチャート）</h2>
+  <div class="gantt-wrapper">
+    <div class="gantt">
+
+      <div class="gantt-row header">
+        <div class="gantt-label">フェーズ</div>
+        <div class="gantt-timeline">
+          <div>5月</div>
+          <div>6月</div>
+          <div>7月</div>
+          <div>8月</div>
+          <div>9月</div>
+          <div>10月</div>
+          <div>11月</div>
+          <div>12月</div>
+          <div>1月</div>
+          <div>2月</div>
+          <div>3月</div>
+        </div>
+      </div>
+
+      <div class="gantt-row">
+        <div class="gantt-label">① 要件確認・試作品の作成</div>
+        <div class="gantt-timeline">
+          <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+          <div class="gantt-bar bar-phase-1" style="left: 0%; width: 27.27%;">要件確認・試作品の作成</div>
+        </div>
+      </div>
+
+      <div class="gantt-row">
+        <div class="gantt-label">② ユーザーテスト</div>
+        <div class="gantt-timeline">
+          <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+          <div class="gantt-bar bar-phase-2" style="left: 27.27%; width: 18.18%;">ユーザーテスト</div>
+        </div>
+      </div>
+
+      <div class="gantt-row">
+        <div class="gantt-label">③ リリース前調整</div>
+        <div class="gantt-timeline">
+          <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+          <div class="gantt-bar bar-phase-3" style="left: 45.45%; width: 9.09%;">準備</div>
+        </div>
+      </div>
+
+      <div class="gantt-row">
+        <div class="gantt-label">④ リリース</div>
+        <div class="gantt-timeline">
+          <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+          <div class="gantt-bar bar-phase-4" style="left: 54.54%; width: 9.09%;">リリース</div>
+        </div>
+      </div>
+
+      <div class="gantt-row">
+        <div class="gantt-label">⑤ 実運用開始見込み</div>
+        <div class="gantt-timeline">
+          <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+          <div class="gantt-bar bar-phase-5" style="left: 63.63%; width: 9.09%;">運用</div>
+        </div>
+      </div>
+
+      <div class="gantt-row">
+        <div class="gantt-label">⑥ サポート</div>
+        <div class="gantt-timeline">
+          <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+          <div class="gantt-bar bar-phase-6" style="left: 72.72%; width: 27.27%;">サポート</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 各フェーズの概要 ===== -->
+<section>
+  <h2>📋 各フェーズの概要</h2>
+  <div class="phase-list">
+
+    <!-- ① 要件確認・試作品の作成 -->
+    <div class="phase-card">
+      <div class="phase-num bar-phase-1">①</div>
+      <div class="phase-content">
+        <h3>要件確認・試作品の作成</h3>
+        <span class="period">2026年5月 〜 7月（3ヶ月）</span>
+        <ul>
+          <li><strong></strong> どのようなアプリにすべきかの検討と決定(実際の画面イメージの共有 ▶ 必要な機能・画面構成の整理)</li>
+          <li><strong></strong> 仕様確定に向けた準備 (現行の紙運用で扱っているデータの整理、新アプリで扱うデータの形式準備)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ② ユーザーテスト -->
+    <div class="phase-card">
+      <div class="phase-num bar-phase-2">②</div>
+      <div class="phase-content">
+        <h3>ユーザーテスト</h3>
+        <span class="period">2026年8月 〜 9月（2ヶ月）</span>
+        <ul>
+          <li>各ユーザーごとのアカウントを作成し、職員分のアカウントを発行</li>
+          <li>実際にユーザーにログインし、希望提出やシフト確認などの操作テスト</li>
+          <li>事前に作成した想定シナリオを実際に通して、業務として問題なく回るか・アプリとして機能するかを確認していただく</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ③ リリース前調整 -->
+    <div class="phase-card">
+      <div class="phase-num bar-phase-3">③</div>
+      <div class="phase-content">
+        <h3>リリース前調整</h3>
+        <span class="period">2026年10月（1ヶ月）</span>
+        <ul>
+          <li>ユーザーテストの結果を踏まえたアプリの微修正</li>
+          <li>ローカルで作成したアプリの公開方法を確定(GitHub等への登録方法、Web公開先の選定)</li>
+          <li>実際のユーザーが使える環境にリリースするための準備(各種設定・データ整理)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ④ リリース -->
+    <div class="phase-card">
+      <div class="phase-num bar-phase-4">④</div>
+      <div class="phase-content">
+        <h3>リリース（使える状態にする）</h3>
+        <span class="period">2026年11月（1ヶ月）</span>
+        <ul>
+          <li>アプリをリリースを実施</li>
+          <li>各職員へのアカウント配布</li>
+          <li>段階的なアプリ調整</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ⑤ 実運用開始見込み -->
+    <div class="phase-card">
+      <div class="phase-num bar-phase-5">⑤</div>
+      <div class="phase-content">
+        <h3>実運用開始見込み</h3>
+        <span class="period">2026年12月（1ヶ月）</span>
+        <ul>
+          <li>11月に提出されたシフト情報を用い、12月のシフト作成（アプリ上で実施可能）</li>
+          <li>トラブル発生時の修正対応</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ⑥ サポート -->
+    <div class="phase-card">
+      <div class="phase-num bar-phase-6">⑥</div>
+      <div class="phase-content">
+        <h3>サポート</h3>
+        <span class="period">2027年1月 〜 3月（3ヶ月）</span>
+        <ul>
+          <li>軽微な機能改善・追加要望への対応</li>
+          <li>年間のシフト情報の出力機能追加 ※必要に応じて</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p></p>
+</footer>
+
+</div>
+</body>
+</html>
